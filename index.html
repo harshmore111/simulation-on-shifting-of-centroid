@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>Shifting of Centroid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4.5 16v3a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7.1M4 4v6h6"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13m-8 4v5m4-5v5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <main class="wrap">
+    <header class="college-strip"><img src="aissms-coe.png" alt="AISSMS College of Engineering, Department of Engineering Sciences and Humanities"></header>
+    <details class="team"><summary>Admin</summary><section aria-label="Project team"><p class="teacher-credit">Guided by <strong>Merilyn D'cruz Ma&rsquo;am</strong></p><h2>Project team</h2><img class="team-photo" src="images/team.jpg" alt="Five project members holding their wooden truss model"><table aria-label="Project team members"><thead><tr><th>Photo</th><th>Student name</th><th>Roll no.</th></tr></thead><tbody><tr><td><svg class="portrait" viewBox="174 179 200 200" aria-hidden="true"><image href="images/team.jpg" width="1552" height="1013"/></svg></td><th scope="row">Faizan Bagmaru</th><td>26AI040</td></tr>
+<tr><td><svg class="portrait" viewBox="457 325 168 168" aria-hidden="true"><image href="team.jpg" width="1552" height="1013"/></svg></td><th scope="row">Dishank Chavhan</th><td>26AI030</td></tr>
+<tr><td><svg class="portrait" viewBox="704 322 174 174" aria-hidden="true"><image href="team.jpg" width="1552" height="1013"/></svg></td><th scope="row">Disha Kabra</th><td>26AI037</td></tr>
+<tr><td><svg class="portrait" viewBox="887 224 192 192" aria-hidden="true"><image href="team.jpg" width="1552" height="1013"/></svg></td><th scope="row">Ayush Deokar</th><td>26AI025</td></tr>
+<tr><td><svg class="portrait" viewBox="1173 218 203 203" aria-hidden="true"><image href="team.jpg" width="1552" height="1013"/></svg></td><th scope="row">Harsh More</th><td>26AI045</td></tr></tbody></table></section></details>
+    <div class="intro">
+      <div><h1>Shifting of Centroid</h1><p id="intro-line">Add material or cut part of a single plate to see its centroid move.</p></div>
+      <div class="mode-tools">
+      <div class="model-switch" role="group" aria-label="Choose a simulation">
+        <button type="button" id="mode-plates" aria-pressed="true">Solid shapes</button>
+        <button type="button" id="mode-points" aria-pressed="false">Point masses</button>
+      </div>
+      <div class="preset" id="point-preset" hidden>
+        <label for="setup">Starting setup</label>
+        <div class="select-wrap">
+          <select id="setup"><option value="triangle">Three masses</option><option value="balanced">Balanced pair</option><option value="single">Single mass</option></select>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div id="plate-lab">
+      <div class="workspace plate-workspace">
+        <section class="card plot-card" aria-labelledby="plate-heading">
+          <div class="card-head"><h2 id="plate-heading">Plate geometry</h2><span class="hint"><svg class="icon" aria-hidden="true"><use href="#i-move"/></svg>Drag a shape or cutout to move it</span></div>
+          <div class="instrument">
+            <div class="plane plate-plane">
+              <svg id="plate-plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plate-title plate-desc">
+                <title id="plate-title">Uniform plate, cutouts and centroid</title><desc id="plate-desc"></desc>
+                <defs>
+                  <pattern id="plate-hatch" patternUnits="userSpaceOnUse" width="10" height="10"><path d="M-2 2L2 -2M0 10L10 0M8 12L12 8" fill="none" stroke="#9ce6c9" stroke-opacity=".26" stroke-width="1"/></pattern>
+                  <mask id="material-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"></mask>
+                </defs>
+                <g id="plate-grid" aria-hidden="true"></g><g id="plate-drawing" aria-hidden="true"></g>
+              </svg>
+            </div>
+            <div class="plot-key">
+              <div class="legend"><span class="legend-item"><i class="plate-key-swatch"></i>Material</span><span class="legend-item"><i class="plate-marker"></i>Combined centroid G</span><span class="legend-item"><i class="figure-key"></i>Figure centroid</span></div>
+            </div>
+          </div>
+          <div class="results plate-results">
+            <div class="metric"><span class="metric-label">Centroid G (x, y)</span><output class="metric-value" id="plate-center"></output></div>
+            <div class="metric"><span class="metric-label">Area</span><output class="metric-value" id="plate-area"></output></div>
+          </div>
+          <p class="plate-status" id="plate-status"></p>
+        </section>
+        <section class="card controls plate-controls" aria-labelledby="plate-controls-heading">
+          <div class="card-head"><h2 id="plate-controls-heading">Plate controls</h2><button type="button" class="quiet" id="plate-reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset plate</button></div>
+          <div class="operation-buttons">
+            <button type="button" class="button primary" id="plate-add" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add shape</button>
+            <button type="button" class="button cut-button" id="plate-cut" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg>Cut a portion</button>
+          </div>
+          <div id="piece-picker"><label class="plate-field-title" for="plate-piece">Editing</label><div class="select-wrap"><select id="plate-piece"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
+          <div id="shape-tools">
+            <div class="tool-caption"><span class="plate-field-title" id="tool-label">Shape</span><button type="button" class="quiet" id="cancel-tool" hidden>Cancel</button></div>
+            <div class="shape-palette" id="shape-palette" role="group" aria-labelledby="tool-label"></div>
+          </div>
+          <p class="tool-help" id="plate-help" hidden></p>
+          <div class="plate-fields" id="plate-fields">
+            <div class="plate-field-grid">
+              <label><span class="plate-field-title" id="sa-label">Width</span><span class="field-box"><input id="shape-a" type="number" min=".1" max="100" step=".1"><span class="unit">m</span></span></label>
+              <label id="sb-wrap"><span class="plate-field-title" id="sb-label">Height</span><span class="field-box"><input id="shape-b" type="number" min=".1" max="100" step=".1"><span class="unit">m</span></span></label>
+              <label><span class="plate-field-title">Left edge x</span><span class="field-box"><input id="shape-x" type="number" min="-1000" max="1000" step=".1"><span class="unit">m</span></span></label>
+              <label><span class="plate-field-title">Bottom edge y</span><span class="field-box"><input id="shape-y" type="number" min="-1000" max="1000" step=".1"><span class="unit">m</span></span></label>
+              <label id="apex-wrap" hidden><span class="plate-field-title">Apex along base</span><span class="field-box"><input id="shape-apex" type="number" min="0" max="100" step="1" aria-label="Triangle apex along base in percent" title="From the left end of the unrotated base. Use 50% for a centered apex or 0% for a right triangle."><span class="unit">%</span></span></label>
+            </div>
+            <div class="control-foot"><button type="button" class="quiet remove" id="plate-delete"><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg><span id="plate-delete-label">Delete shape</span></button><button type="button" class="quiet" id="plate-rotate"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Rotate 90°</button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="point-lab" hidden>
+    <div class="workspace">
+      <section class="card plot-card" aria-labelledby="plot-heading">
+        <div class="card-head"><h2 id="plot-heading">Mass distribution</h2><span class="hint"><svg class="icon" aria-hidden="true"><use href="#i-move"/></svg>Drag a mass to move it</span></div>
+        <div class="instrument">
+          <div class="plane">
+            <svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plot-title plot-desc">
+              <title id="plot-title">Masses and balance point on a Cartesian plane</title>
+              <desc id="plot-desc"></desc>
+              <g id="grid-layer" aria-hidden="true"></g>
+              <g id="drawing-layer" aria-hidden="true"></g>
+            </svg>
+          </div>
+          <div class="plot-key">
+            <div class="legend">
+              <span class="legend-item"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5" fill="none" stroke="#ffdc79" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="#ffdc79"/><path d="M10 1v4m0 10v4M1 10h4m10 0h4" stroke="#ffdc79" stroke-width="1.6"/></svg>Center of mass G</span>
+            </div>
+          </div>
+        </div>
+        <div class="results">
+          <div class="metric"><span class="metric-label">Center G (x, y)</span><output class="metric-value" id="center-out"></output></div>
+          <div class="metric"><span class="metric-label">Total mass</span><output class="metric-value" id="total-out"></output></div>
+        </div>
+      </section>
+      <section class="card controls" aria-labelledby="controls-heading">
+        <div class="card-head">
+          <h2 id="controls-heading">Mass controls</h2>
+          <button id="add" class="button primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add mass</button>
+        </div>
+        <div class="edit-space">
+          <div id="select-label" class="select-label">Select a mass</div>
+          <div id="mass-list" class="mass-list" role="group" aria-labelledby="select-label"></div>
+          <div id="editor" class="editor">
+            <label for="weight" class="control-label" id="weight-label">Mass of B</label>
+            <div class="weight-row">
+              <div class="weight-number"><input id="weight" type="number" min="0" max="20" step="0.1" inputmode="decimal" aria-label="Selected mass in kilograms"><span>kg</span></div>
+              <div class="stepper">
+                <button id="decrease" type="button" class="button step" title="Reduce by 1 kg" aria-label="Reduce selected mass by 1 kilogram"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <button id="increase" type="button" class="button step" title="Increase by 1 kg" aria-label="Increase selected mass by 1 kilogram"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <input id="slider" class="range" type="range" min="0" max="20" step="0.1" aria-label="Adjust selected mass in kilograms">
+            <div class="range-ends" aria-hidden="true"><span>0 kg</span><span>20 kg</span></div>
+            <span class="control-label position-label" id="position-label">Position</span>
+            <div class="pos-fields" role="group" aria-labelledby="position-label">
+              <label class="field-box"><span class="axis-symbol" aria-hidden="true">x</span><input id="pos-x" type="number" min="-100" max="100" step="0.1" aria-label="x position in meters" title="−100 to 100 m, in steps of 0.1 m"><span class="unit">m</span></label>
+              <label class="field-box"><span class="axis-symbol" aria-hidden="true">y</span><input id="pos-y" type="number" min="-100" max="100" step="0.1" aria-label="y position in meters" title="−100 to 100 m, in steps of 0.1 m"><span class="unit">m</span></label>
+            </div>
+          </div>
+          <p id="empty-editor" class="empty-editor" hidden>Add a mass to start a new system.</p>
+          <button type="button" class="button cut-button convert" id="point-cut" hidden title="Give this single mass a square footprint and cut material from it">Cut a portion from this mass</button>
+        </div>
+        <div class="control-foot">
+          <button id="remove" class="quiet remove" type="button"><svg class="icon" aria-hidden="true"><use href="#i-bin"/></svg><span id="remove-label">Remove B</span></button>
+          <button id="reset" class="quiet" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset setup</button>
+        </div>
+      </section>
+    </div>
+    </div>
+    <noscript><p>Enable JavaScript in your browser to run the simulation.</p></noscript>
+  </main>
+  <div id="notice" class="toast" role="status" aria-live="polite"></div>
+  
+  
+  <script src="script.js"></script>
+</body>
+</html>
+
